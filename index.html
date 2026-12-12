@@ -117,6 +117,44 @@ footer .bar{text-align:left}
  input{height:40px}
  input,textarea{font-size:16px}
 }
+
+/* Grössere Darstellung, Logo ganz links */
+.bar{width:100%;padding-left:24px;padding-right:24px}
+.logo{width:150px}
+.bar nav{flex:1;justify-content:center;font-size:18px}
+@media (min-width:761px){
+ .services .cols{grid-template-columns:repeat(3,minmax(0,360px));gap:32px}
+ .services h2,.restauration h2,.projekte h2,.about h2{font-size:34px}
+ .cols .ph{height:240px}
+ .cols h3{font-size:22px;margin:12px 0 22px}
+ .services .cols p,.services .cols li{font-size:16px;line-height:1.5}
+ .restauration .two{gap:36px;width:min(1120px,100%);margin:0 auto}
+ .restauration ul{width:auto;flex:1;font-size:17px;line-height:1.5}
+ .restauration .ph{width:48%;height:600px}
+ .about .two{gap:36px;width:min(1120px,100%);margin:0 auto}
+ .about p{width:auto;flex:1;font-size:17px;line-height:1.55}
+ .about .ph{width:48%;height:600px}
+ .contact{width:min(1050px,100%)}
+ address{font-size:19px}
+ .row{grid-template-columns:64px auto}
+ .row svg{width:28px;height:28px}
+ form{width:480px;font-size:17px;gap:16px 18px}
+ input{height:46px;font-size:17px}
+ textarea{height:140px;font-size:17px}
+ button{width:140px;height:46px;font-size:17px}
+ .map{width:min(1050px,100%);height:560px}
+}
+@media (max-width:1000px) and (min-width:761px){
+ .services .cols{gap:16px}
+ .cols .ph{height:160px}
+ .restauration .two,.about .two{gap:20px}
+ form{width:52%}
+}
+@media (max-width:760px){
+ .bar{padding-left:16px;padding-right:16px}
+ .logo{align-self:flex-start}
+ .bar nav{font-size:16px}
+}
 </style>
 </head>
 <body>
