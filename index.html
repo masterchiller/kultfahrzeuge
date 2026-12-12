@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kult-Fahrzeuge AG – Basadingen</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500&family=Oswald:wght@400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Barlow,"DIN Alternate",Arial,sans-serif;font-weight:300;color:#2c2c2c;background:#fff;font-size:12px;line-height:1.42}
+a{color:inherit;text-decoration:none}
+section,footer{scroll-margin-top:0}
+
+/* Header + Footer */
+.bar{width:min(980px,100% - 32px);margin:0 auto;display:flex;align-items:center;min-height:82px}
+.logo{width:116px;flex:none;display:block}
+.logo svg{display:block;width:100%}
+.bar nav{display:flex;flex-wrap:wrap;margin-left:45px;column-gap:49px;row-gap:8px;font-size:14px;font-weight:300}
+.bar nav a:hover{color:#4f7387}
+
+/* Bildplatzhalter */
+.ph{position:relative;overflow:hidden;background:repeating-linear-gradient(45deg,#b9bcbf 0 14px,#c6c9cc 14px 28px)}
+.ph::after{content:attr(data-label);position:absolute;inset:0;display:grid;place-items:center;color:#333;font-size:13px;font-weight:400;text-align:center;padding:8px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+
+/* Hero */
+.hero{height:604px;position:relative}
+.hero .ph{position:absolute;inset:0;background:repeating-linear-gradient(45deg,#777 0 24px,#838383 24px 48px)}
+.hero .ph::after{align-items:end;color:#fff;padding-bottom:24px}
+.hero img{filter:grayscale(1) brightness(1.05)}
+.hero-text{position:relative;z-index:2;text-align:center;color:#fff;font-family:Oswald,"Arial Narrow",sans-serif;font-size:clamp(40px,6.2vw,74px);line-height:1.08;padding:54px 16px 0}
+.hero-text h1,.hero-text p{font-weight:400;font-size:inherit}
+.hero-text p{margin-top:62px}
+
+h2{font-weight:300;font-size:26px;text-align:center;line-height:1.3}
+hr{border:0;border-top:1px solid #2c2c2c;width:min(339px,80%);margin:0 auto}
+
+/* Dienstleistungen */
+.services{color:#fff;padding:50px 16px 60px;background-color:#111;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E")}
+.services h2::after{content:"";display:block;width:196px;border-top:1px solid #aaa;margin:17px auto 29px}
+.cols{display:grid;grid-template-columns:repeat(3,220px);gap:25px;justify-content:center}
+.cols .ph{height:146px}
+.cols h3{font-weight:300;font-size:16px;text-align:center;margin:5px 0 25px}
+.lead{font-weight:400;padding:0 7px;margin-bottom:17px}
+.cols ul{padding-left:29px}
+.cols li{margin-bottom:17px}
+b,strong{font-weight:500}
+
+/* Restauration */
+.restauration{padding:50px 16px 0}
+.restauration h2{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;margin-bottom:19px}
+.two{display:flex;justify-content:center;align-items:flex-start}
+.restauration .two{gap:24px}
+.restauration ul{width:353px;padding-left:14px;font-size:13px;text-align:justify;hyphens:manual}
+.restauration li{margin-bottom:18px}
+.restauration .ph{width:357px;height:394px;flex:none}
+.restauration hr{margin-top:62px}
+
+/* Projekte */
+.projekte{padding:60px 16px 0;text-align:center}
+.projekte h2{letter-spacing:.5px}
+.sub{font-size:15px;margin:7px 0 20px}
+.grid{width:min(982px,100%);margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+.grid .ph{height:245px}
+.grid .ph:nth-child(n+4){height:146px}
+.grid .ph:nth-child(even){filter:brightness(.92)}
+.btn{display:inline-grid;place-items:center;width:74px;height:36px;border:1px solid #2c2c2c;margin-top:34px;font-size:13px}
+.btn:hover{background:#2c2c2c;color:#fff}
+.projekte hr{margin-top:43px}
+
+/* Über mich */
+.about{padding:90px 16px 0}
+.about h2{margin-bottom:50px}
+.about .two{gap:19px}
+.about .ph{width:352px;height:376px;flex:none}
+.about p{width:362px;text-align:justify}
+.about hr{margin-top:54px}
+
+/* Kontakt */
+.kontakt{padding:90px 16px 0}
+.contact{width:min(751px,100%);margin:0 auto;display:flex;justify-content:space-between;gap:24px}
+address{font-style:normal;font-size:13px;padding:5px 0 0 32px}
+.row{display:grid;grid-template-columns:52px auto;align-items:center;margin-bottom:34px;line-height:1.7}
+.row svg{width:21px;height:21px;fill:none;stroke:#2c2c2c;stroke-width:1.4}
+form{width:323px;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;align-content:start;font-size:12px}
+label{display:block}
+label.full{grid-column:1/-1}
+input,textarea{display:block;width:100%;border:1px solid #2c2c2c;padding:6px 8px;font:inherit;height:30px;border-radius:0}
+textarea{height:66px;resize:vertical}
+button{grid-column:2;justify-self:end;width:90px;height:28px;background:#2c2c2c;color:#fff;border:0;font:inherit;font-size:13px;cursor:pointer;margin-top:-3px}
+.map{display:block;width:min(751px,100%);height:410px;margin:45px auto 0;border:0;filter:grayscale(1) brightness(1.04)}
+
+footer{border-top:1px solid #2c2c2c;text-align:center;padding:12px 0 18px}
+footer .bar{text-align:left}
+.impressum{display:inline-block;text-decoration:underline;font-size:12px;margin-top:8px}
+.copy{font-size:12px}
+
+.top{position:fixed;right:15px;bottom:15px;width:36px;height:36px;border-radius:50%;background:#4f7387;display:grid;place-items:center;z-index:10}
+.top::after{content:"";width:10px;height:10px;border-top:1.5px solid #fff;border-left:1.5px solid #fff;transform:translateY(3px) rotate(45deg)}
+
+@media (max-width:760px){
+ body{font-size:14px}
+ .bar{flex-direction:column;padding:12px 0;text-align:center}
+ .bar nav{margin:12px 0 0;justify-content:center;column-gap:18px}
+ .hero{height:520px}
+ .cols{grid-template-columns:minmax(0,340px)}
+ .cols .ph{height:220px}
+ .two,.contact{flex-direction:column;align-items:center}
+ .restauration ul,.about p{width:100%;max-width:420px;text-align:left;font-size:14px}
+ .restauration .ph,.about .ph{width:100%;max-width:420px}
+ .grid{grid-template-columns:1fr}
+ .grid .ph,.grid .ph:nth-child(n+4){height:240px}
+ address{padding:0}
+ form{width:100%;max-width:420px}
+ input{height:40px}
+ input,textarea{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<header class="bar" id="home">
+  <a class="logo" href="#home" aria-label="Kult-Fahrzeuge Weber Basadingen">
+    <svg viewBox="0 0 232 124" fill="#1d1d1b" font-family="Oswald, Georgia, serif">
+      <path id="arc" d="M32 46 Q116 -4 200 46" fill="none"/>
+      <text font-size="15" letter-spacing="3"><textPath href="#arc" startOffset="50%" text-anchor="middle">KULT-FAHRZEUGE</textPath></text>
+      <path d="M91 55a25 25 0 0 1 50 0z"/>
+      <g fill="none" stroke="#fff" stroke-width="2"><path d="M99 55a17 17 0 0 1 34 0M116 55V39M116 55l-12-11M116 55l12-11"/></g>
+      <path d="M38 53h50M144 53h50" stroke="#1d1d1b" stroke-width="2"/>
+      <path d="M0 110l12-24L0 62h24v48zM232 110l-12-24 12-24h-24v48z"/>
+      <path d="M18 58h196l-10 24 10 24H18l10-24z" stroke="#fff" stroke-width="3"/>
+      <text x="116" y="96" fill="#fff" font-size="40" letter-spacing="8" text-anchor="middle">WEBER</text>
+      <text x="116" y="121" font-size="14" letter-spacing="4" text-anchor="middle">BASADINGEN</text>
+    </svg>
+  </a>
+  <nav>
+    <a href="#home">HOME</a><a href="#dienstleistungen">DIENSTLEISTUNGEN</a><a href="#restauration">RESTAURATION</a><a href="#projekte">PROJEKTE</a><a href="#ueber-mich">ÜBER MICH</a><a href="#kontakt">KONTAKT</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="ph" data-label="Foto: bilder/hero.jpg"><img src="bilder/hero.jpg" alt="VW Golf vor einer Scheune" onerror="this.remove()"></div>
+  <div class="hero-text">
+    <h1>Willkommen bei<br>Kult-Fahrzeuge AG</h1>
+    <p>„Alt? Nein. Kult.“</p>
+  </div>
+</section>
+
+<section class="services" id="dienstleistungen">
+  <h2>DIENSTLEISTUNGEN</h2>
+  <div class="cols">
+    <article>
+      <div class="ph" data-label="bilder/reparaturen.jpg"><img src="bilder/reparaturen.jpg" alt="Ventiltrieb" onerror="this.remove()"></div>
+      <h3>REPARATUREN</h3>
+      <p class="lead">Unabhängig von Marke, Modell und Alter – ich repariere Ihr Fahrzeug.</p>
+      <ul>
+        <li><b>Kostenvoranschläge:</b> Bei mir erleben Sie keine Überraschungen. Sehr gerne erstelle ich Ihnen individuelle Offerten und Kostenvoranschläge.</li>
+        <li><b>Mechanische Reparaturen:</b> Von der Motorinstandsetzung bis zur Getriebereparatur.</li>
+        <li><b>Elektronikreparaturen:</b> Diagnose und Behebung von Elektronikproblemen.</li>
+        <li><b>Karosseriearbeiten:</b> Unfallreparaturen und Ausbesserungsarbeiten.</li>
+      </ul>
+    </article>
+    <article>
+      <div class="ph" data-label="bilder/service.jpg"><img src="bilder/service.jpg" alt="Ölstandkontrolle" onerror="this.remove()"></div>
+      <h3>SERVICE</h3>
+      <p class="lead">Regelmässiger Service ist entscheidend für die Langlebigkeit Ihres Fahrzeugs.</p>
+      <ul>
+        <li><b>Inspektionen:</b> Gründliche Fahrzeugchecks, um mögliche Probleme frühzeitig zu erkennen.</li>
+        <li><b>MFK Bereitstellung und Vorführen:</b> Wir prüfen Ihr Fahrzeug gründlich und beheben eventuelle Mängel. Gerne übernehmen wir für Sie das Vorführen Ihres Fahrzeugs bei der MFK.</li>
+        <li><b>Motorenservice:</b> Austausch von Motorenöl, Filtern, Zündkerzen und Zahnriemen.</li>
+        <li><b>Bremsenservice:</b> Kontrolle und Austausch von Bremsscheiben, Beläge und Bremsflüssigkeit.</li>
+      </ul>
+    </article>
+    <article>
+      <div class="ph" data-label="bilder/reifen.jpg"><img src="bilder/reifen.jpg" alt="Reifenstapel" onerror="this.remove()"></div>
+      <h3>REIFENSERVICE</h3>
+      <p class="lead">Ich sorge dafür, dass Ihre Reifen jederzeit in einem optimalen Zustand sind.</p>
+      <ul>
+        <li><b>Reifenwechsel:</b> Professioneller Wechsel Ihrer Sommer- und Winterreifen.</li>
+        <li><b>Reifenmontage und -auswuchtung:</b> Präzise Montage und Auswuchtung mit modernen Werkzeugen und Maschinen.</li>
+        <li><b>Spureinstellung:</b> Eine korrekte Spur ist essenziell für die Fahrsicherheit und den gleichmässigen Reifenverschleiss.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="restauration" id="restauration">
+  <h2>RESTAURATION</h2>
+  <div class="two">
+    <ul>
+      <li><b>Detaillierte Analyse und Planung:</b> Zu Beginn führe ich eine gründliche Untersuchung des Fahrzeugs durch, um den Zustand zu bewerten und gemeinsam mit Ihnen die Restaurationsziele zu definieren.</li>
+      <li><b>Karosserie- und Lackarbeiten:</b> Für die anspruchsvollen Karosserie- und Lackarbeiten arbeite ich mit ausgewählten externen Karosseriespenglern und Lackierern zusammen. Wir setzen die Karosserie in den Originalzustand zurück, reparieren oder ersetzen beschädigte Teile und sorgen für eine makellose Oberfläche.</li>
+      <li><b>Mechanische und elektrische Instandsetzung:</b> Motor, Getriebe, Fahrwerk und Elektronik werden bei mir sorgfältig überholt und in einwandfreien Zustand versetzt. Ich verwende, wenn möglich, Originalteile um die Authentizität des Fahrzeugs zu wahren.</li>
+      <li><b>Endkontrolle und Feinabstimmung:</b> Nach der Restauration wird das Fahrzeug umfassend geprüft und abgestimmt. Ich sorge dafür, dass es nicht nur äusserlich, sondern auch technisch perfekt ist und bereit für die Strasse.</li>
+    </ul>
+    <div class="ph" data-label="bilder/restauration.jpg"><img src="bilder/restauration.jpg" alt="Grüner Mercedes-Oldtimer" onerror="this.remove()"></div>
+  </div>
+  <hr>
+</section>
+
+<section class="projekte" id="projekte">
+  <h2>Projekte</h2>
+  <p class="sub">Ein Blick auf meine Restaurationen und Reparaturen</p>
+  <div class="grid">
+    <div class="ph" data-label="bilder/projekt1.jpg"><img src="bilder/projekt1.jpg" alt="Roter Porsche" onerror="this.remove()"></div>
+    <div class="ph" data-label="bilder/projekt2.jpg"><img src="bilder/projekt2.jpg" alt="Beiger VW Golf" onerror="this.remove()"></div>
+    <div class="ph" data-label="bilder/projekt3.jpg"><img src="bilder/projekt3.jpg" alt="Blauer VW Golf" onerror="this.remove()"></div>
+    <div class="ph" data-label="bilder/projekt4.jpg"><img src="bilder/projekt4.jpg" alt="Grüner Mercedes" onerror="this.remove()"></div>
+    <div class="ph" data-label="bilder/projekt5.jpg"><img src="bilder/projekt5.jpg" alt="Tachometer" onerror="this.remove()"></div>
+    <div class="ph" data-label="bilder/projekt6.jpg"><img src="bilder/projekt6.jpg" alt="Motor" onerror="this.remove()"></div>
+  </div>
+  <a class="btn" href="#">Mehr</a>
+  <hr>
+</section>
+
+<section class="about" id="ueber-mich">
+  <h2>ÜBER MICH</h2>
+  <div class="two">
+    <div class="ph" data-label="bilder/ueber-mich.jpg"><img src="bilder/ueber-mich.jpg" alt="Oldtimer-Cabriolet" onerror="this.remove()"></div>
+    <p>Schon als 14-Jähriger verbrachte ich meine gesamte Freizeit mit Töfflis und Motoren, was meine Leidenschaft entfachte, diese Technik und deren Mechanik vollkommen zu verstehen. Nach einem erfolgreichen Abschluss als Metallbauer absolvierte ich eine weitere Ausbildung als Landmaschinenmechaniker. So konnte ich ein fundiertes Verständnis für Motorentechnik, Elektronik, Pneumatik und Hydraulik entwickeln und gleichzeitig meine eigene Autowerkstatt die Kult-Fahrzeuge AG aufbauen. Ältere, aber nicht weniger gute, zuverlässige Autos mit robuster Technik sind meine Faszination. Die Möglichkeit in der heutigen, schnelllebigen Wegwerfgesellschaft ein Fahrzeug möglichst lange zu erhalten und bewusst durch fachmännische Reparaturen einen ökologischen Beitrag leisten. Etwas das mit älteren Fahrzeugen heute noch problemlos möglich ist. Mit meiner langjährigen Erfahrung und Leidenschaft für Oldtimer und Klassiker bin ich Ihr kompetenter Ansprechpartner, wenn es um die Pflege und Wiederherstellung dieser älteren Fahrzeuge geht. Natürlich repariere ich auch alle normalen Alltagsfahrzeuge, bei mir sind alle Fahrzeuge herzlich willkommen und in den besten Händen. Ich lege grossen Wert auf Qualität, eine preiswerte Dienstleistung und Kundenzufriedenheit. Besuchen Sie mich und lassen Sie sich von meinem Fachwissen und meiner Begeisterung für Motoren anstecken.</p>
+  </div>
+  <hr>
+</section>
+
+<section class="kontakt" id="kontakt">
+  <div class="contact">
+    <address>
+      <div class="row"><span></span><span><b>Kult-Fahrzeuge AG</b><br>Lukas Weber</span></div>
+      <div class="row"><svg viewBox="0 0 24 24"><path d="M12 22S5 14 5 9a7 7 0 0 1 14 0c0 5-7 13-7 13z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Eschenwis 5<br>8254 Basadingen</span></div>
+      <div class="row"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2c1.5 3 3 4.500 6 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2z"/></svg><a href="tel:+41796944160">079 694 41 60</a></div>
+      <div class="row"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 5l10 8 10-8M2 19l7-8M22 19l-7-8"/></svg><a href="mailto:info@kult-fahrzeuge.ch">info@kult-fahrzeuge.ch</a></div>
+    </address>
+    <form id="form">
+      <label>Vorname<input name="Vorname" autocomplete="given-name"></label>
+      <label>Nachname<input name="Nachname" autocomplete="family-name"></label>
+      <label class="full">Email *<input type="email" name="Email" autocomplete="email" required></label>
+      <label class="full">Nachricht<textarea name="Nachricht"></textarea></label>
+      <button type="submit">Senden</button>
+    </form>
+  </div>
+  <iframe class="map" title="Karte: Kult-Fahrzeuge AG" loading="lazy" src="https://www.google.com/maps?q=Eschenwis+5,+8254+Basadingen&z=13&output=embed"></iframe>
+</section>
+
+<footer>
+  <div class="bar">
+    <a class="logo" href="#home" id="footlogo" aria-label="Nach oben"></a>
+    <nav>
+      <a href="#home">HOME</a><a href="#dienstleistungen">DIENSTLEISTUNGEN</a><a href="#restauration">RESTAURATION</a><a href="#projekte">PROJEKTE</a><a href="#ueber-mich">ÜBER MICH</a><a href="#kontakt">KONTAKT</a>
+    </nav>
+  </div>
+  <a class="impressum" href="#">IMPRESSUM</a>
+  <p class="copy">Kult-Fahrzeuge AG © 2026</p>
+</footer>
+
+<a class="top" href="#home" aria-label="Nach oben"></a>
+
+<script>
+document.getElementById('footlogo').innerHTML = document.querySelector('header .logo').innerHTML;
+// Öffnet das E-Mail-Programm des Besuchers. Für direkten Versand braucht es einen Formulardienst.
+document.getElementById('form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  const d = new FormData(this);
+  const body = `${d.get('Nachricht')}\n\n${d.get('Vorname')} ${d.get('Nachname')}\n${d.get('Email')}`;
+  location.href = 'mailto:info@kult-fahrzeuge.ch?subject=' + encodeURIComponent('Anfrage über die Website') + '&body=' + encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
