@@ -154,6 +154,14 @@ footer .bar{text-align:left}
  .bar nav{font-size:16px;column-gap:18px}
  .kontakt{padding-top:90px}
 }
+
+/* Breiteres Menü, grösseres Logo (Kopf und Fuss) */
+@media (min-width:761px){
+ .bar{width:min(1320px,100% - 48px);min-height:128px;padding:0}
+ .logo{width:clamp(130px,13vw,185px)}
+ .bar nav{flex:1;justify-content:space-between;margin-left:clamp(24px,5vw,80px);column-gap:16px;font-size:clamp(16px,1.3vw,18px)}
+ footer{padding:24px 0 30px}
+}
 </style>
 </head>
 <body>
