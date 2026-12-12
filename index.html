@@ -183,6 +183,27 @@ footer .bar{text-align:left}
 .about hr{margin-top:102px}
 .kontakt{padding-top:102px}
 @media (max-width:760px){.about hr{margin-top:72px}.kontakt{padding-top:72px}}
+
+/* Projekte: Karussell und Grossansicht */
+.karussell{display:flex;align-items:center;gap:10px;width:min(1200px,100%);margin:0 auto}
+.fenster{flex:1;min-width:0;overflow:hidden;touch-action:pan-y}
+.band{display:flex;gap:14px}
+.card{flex:0 0 calc((100% - 28px)/3);height:300px;border:0;padding:0;border-radius:0;cursor:zoom-in;font:inherit}
+.pfeil,.gross button{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #2c2c2c;background:#fff;color:#2c2c2c;font:300 28px/1 Arial,sans-serif;cursor:pointer}
+.pfeil:hover,.gross button:hover{background:#2c2c2c;color:#fff}
+.gross{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;background:rgba(0,0,0,.93);color:#fff}
+.gross img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:92vw;height:88vh;object-fit:contain}
+.gross p{position:absolute;bottom:10px;width:100%;text-align:center;font-size:14px}
+.gross button{position:absolute;z-index:1}
+.gross .zu{top:14px;right:14px}
+.gross .links{left:12px;top:calc(50% - 22px)}
+.gross .rechts{right:12px;top:calc(50% - 22px)}
+body:has(.gross[open]){overflow:hidden}
+@media (max-width:760px){
+ .karussell{gap:6px}
+ .card{flex-basis:100%;height:260px}
+ .pfeil{width:34px;height:34px;font-size:22px}
+}
 </style>
 </head>
 <body>
@@ -259,15 +280,27 @@ footer .bar{text-align:left}
 <section class="projekte" id="projekte">
   <h2>Projekte</h2>
   <p class="sub">Ein Blick auf meine Restaurationen und Reparaturen</p>
-  <div class="grid">
-    <div class="ph" data-label="bilder/projekt1.jpg"><img src="bilder/projekt1.jpg" alt="Roter Porsche" onerror="this.remove()"></div>
-    <div class="ph" data-label="bilder/projekt2.jpg"><img src="bilder/projekt2.jpg" alt="Beiger VW Golf" onerror="this.remove()"></div>
-    <div class="ph" data-label="bilder/projekt3.jpg"><img src="bilder/projekt3.jpg" alt="Blauer VW Golf" onerror="this.remove()"></div>
-    <div class="ph" data-label="bilder/projekt4.jpg"><img src="bilder/projekt4.jpg" alt="Grüner Mercedes" onerror="this.remove()"></div>
-    <div class="ph" data-label="bilder/projekt5.jpg"><img src="bilder/projekt5.jpg" alt="Tachometer" onerror="this.remove()"></div>
-    <div class="ph" data-label="bilder/projekt6.jpg"><img src="bilder/projekt6.jpg" alt="Motor" onerror="this.remove()"></div>
+  <div class="karussell">
+    <button type="button" class="pfeil zurueck" aria-label="Vorheriges Bild">&#8249;</button>
+    <div class="fenster"><div class="band">
+      <button type="button" class="ph card" data-label="bilder/projekt1.jpg" aria-label="Projekt 1 vergrössern"><img src="bilder/projekt1.jpg" alt="Projekt 1" draggable="false" onerror="this.remove()"></button>
+      <button type="button" class="ph card" data-label="bilder/projekt2.jpg" aria-label="Projekt 2 vergrössern"><img src="bilder/projekt2.jpg" alt="Projekt 2" draggable="false" onerror="this.remove()"></button>
+      <button type="button" class="ph card" data-label="bilder/projekt3.jpg" aria-label="Projekt 3 vergrössern"><img src="bilder/projekt3.jpg" alt="Projekt 3" draggable="false" onerror="this.remove()"></button>
+      <button type="button" class="ph card" data-label="bilder/projekt4.jpg" aria-label="Projekt 4 vergrössern"><img src="bilder/projekt4.jpg" alt="Projekt 4" draggable="false" onerror="this.remove()"></button>
+      <button type="button" class="ph card" data-label="bilder/projekt5.jpg" aria-label="Projekt 5 vergrössern"><img src="bilder/projekt5.jpg" alt="Projekt 5" draggable="false" onerror="this.remove()"></button>
+      <button type="button" class="ph card" data-label="bilder/projekt6.jpg" aria-label="Projekt 6 vergrössern"><img src="bilder/projekt6.jpg" alt="Projekt 6" draggable="false" onerror="this.remove()"></button>
+      <button type="button" class="ph card" data-label="bilder/projekt7.jpg" aria-label="Projekt 7 vergrössern"><img src="bilder/projekt7.jpg" alt="Projekt 7" draggable="false" onerror="this.remove()"></button>
+      <button type="button" class="ph card" data-label="bilder/projekt8.jpg" aria-label="Projekt 8 vergrössern"><img src="bilder/projekt8.jpg" alt="Projekt 8" draggable="false" onerror="this.remove()"></button>
+      <button type="button" class="ph card" data-label="bilder/projekt9.jpg" aria-label="Projekt 9 vergrössern"><img src="bilder/projekt9.jpg" alt="Projekt 9" draggable="false" onerror="this.remove()"></button>
+      <button type="button" class="ph card" data-label="bilder/projekt10.jpg" aria-label="Projekt 10 vergrössern"><img src="bilder/projekt10.jpg" alt="Projekt 10" draggable="false" onerror="this.remove()"></button>
+      <button type="button" class="ph card" data-label="bilder/projekt11.jpg" aria-label="Projekt 11 vergrössern"><img src="bilder/projekt11.jpg" alt="Projekt 11" draggable="false" onerror="this.remove()"></button>
+      <button type="button" class="ph card" data-label="bilder/projekt12.jpg" aria-label="Projekt 12 vergrössern"><img src="bilder/projekt12.jpg" alt="Projekt 12" draggable="false" onerror="this.remove()"></button>
+      <button type="button" class="ph card" data-label="bilder/projekt13.jpg" aria-label="Projekt 13 vergrössern"><img src="bilder/projekt13.jpg" alt="Projekt 13" draggable="false" onerror="this.remove()"></button>
+      <button type="button" class="ph card" data-label="bilder/projekt14.jpg" aria-label="Projekt 14 vergrössern"><img src="bilder/projekt14.jpg" alt="Projekt 14" draggable="false" onerror="this.remove()"></button>
+      <button type="button" class="ph card" data-label="bilder/projekt15.jpg" aria-label="Projekt 15 vergrössern"><img src="bilder/projekt15.jpg" alt="Projekt 15" draggable="false" onerror="this.remove()"></button>
+    </div></div>
+    <button type="button" class="pfeil weiter" aria-label="Nächstes Bild">&#8250;</button>
   </div>
-  <a class="btn" href="#">Mehr</a>
   <hr>
 </section>
 
@@ -322,6 +355,76 @@ document.getElementById('form').addEventListener('submit', function (e) {
   const body = `${d.get('Nachricht')}\n\n${d.get('Vorname')} ${d.get('Nachname')}\n${d.get('Email')}`;
   location.href = 'mailto:info@kult-fahrzeuge.ch?subject=' + encodeURIComponent('Anfrage über die Website') + '&body=' + encodeURIComponent(body);
 });
+</script>
+<dialog class="gross" id="gross" aria-label="Bild in Grossansicht">
+  <img alt="">
+  <p></p>
+  <button type="button" class="zu" aria-label="Schliessen">&#215;</button>
+  <button type="button" class="links" aria-label="Vorheriges Bild">&#8249;</button>
+  <button type="button" class="rechts" aria-label="Nächstes Bild">&#8250;</button>
+</dialog>
+
+<script>
+(function () {
+  const fenster = document.querySelector('.fenster'), band = document.querySelector('.band');
+  const gross = document.getElementById('gross'), bild = gross.querySelector('img'), text = gross.querySelector('p');
+  const ANZAHL = 15;
+  let laeuft = false, nummer = 1, startX = null, gewischt = false;
+
+  // Karussell: endlos im Kreis
+  function drehen(richtung) {
+    if (laeuft) return;
+    laeuft = true;
+    const schritt = band.firstElementChild.offsetWidth + 14;
+    if (richtung < 0) band.prepend(band.lastElementChild);
+    const anim = band.animate(
+      [{ transform: `translateX(${richtung < 0 ? -schritt : 0}px)` }, { transform: `translateX(${richtung < 0 ? 0 : -schritt}px)` }],
+      { duration: 500, easing: 'ease-in-out' });
+    anim.onfinish = () => { if (richtung > 0) band.append(band.firstElementChild); laeuft = false; };
+  }
+  document.querySelector('.weiter').onclick = () => drehen(1);
+  document.querySelector('.zurueck').onclick = () => drehen(-1);
+
+  // Dreht alle 4 Sekunden von selbst, pausiert bei Maus darüber und in der Grossansicht
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => {
+      if (!gross.open && !document.querySelector('.karussell:hover, .karussell :focus-visible')) drehen(1);
+    }, 4000);
+  }
+
+  // Wischen und Klicken
+  function wischen(element, aktion) {
+    element.addEventListener('pointerdown', e => { startX = e.clientX; gewischt = false; });
+    element.addEventListener('pointerup', e => {
+      if (startX !== null && Math.abs(e.clientX - startX) > 40) { gewischt = true; aktion(e.clientX < startX ? 1 : -1); }
+      startX = null;
+    });
+  }
+  function zeigen(n) {
+    nummer = (n - 1 + ANZAHL) % ANZAHL + 1;
+    bild.hidden = false;
+    bild.src = `bilder/projekt${nummer}.jpg`;
+    bild.alt = `Projekt ${nummer}`;
+    text.textContent = `${nummer} / ${ANZAHL}`;
+  }
+  bild.onerror = () => { bild.hidden = true; text.textContent = `Foto fehlt: bilder/projekt${nummer}.jpg`; };
+  band.addEventListener('click', e => {
+    const karte = e.target.closest('.card');
+    if (!karte || gewischt) return;
+    zeigen(Number(karte.getAttribute('aria-label').match(/\d+/)[0]));
+    gross.showModal();
+  });
+  wischen(fenster, drehen);
+  wischen(gross, r => zeigen(nummer + r));
+  gross.querySelector('.zu').onclick = () => gross.close();
+  gross.querySelector('.links').onclick = () => zeigen(nummer - 1);
+  gross.querySelector('.rechts').onclick = () => zeigen(nummer + 1);
+  gross.addEventListener('click', e => { if (e.target === gross && !gewischt) gross.close(); });
+  gross.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') zeigen(nummer - 1);
+    if (e.key === 'ArrowRight') zeigen(nummer + 1);
+  });
+})();
 </script>
 </body>
 </html>
