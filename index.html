@@ -167,6 +167,12 @@ footer .bar{text-align:left}
 .hero{height:clamp(600px,calc(100vh - 128px),960px);overflow:hidden}
 .hero img{transform:scale(1.12)}
 .hero-text{font-size:clamp(46px,8vw,120px);padding-top:clamp(54px,9vh,100px)}
+
+/* Schwarzer, körniger Hintergrund */
+.services{background-color:#000;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3' intercept='-1'/%3E%3CfeFuncG type='linear' slope='3' intercept='-1'/%3E%3CfeFuncB type='linear' slope='3' intercept='-1'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E")}
+/* Willkommensbild bleibt stehen, Menü und Text scrollen darüber */
+.hero{clip-path:inset(0)}
+.hero .ph{position:fixed;inset:0}
 </style>
 </head>
 <body>
