@@ -118,42 +118,38 @@ footer .bar{text-align:left}
  input,textarea{font-size:16px}
 }
 
-/* Grössere Darstellung, Logo ganz links */
-.bar{width:100%;padding-left:24px;padding-right:24px}
-.logo{width:150px}
-.bar nav{flex:1;justify-content:center;font-size:18px}
+/* Grössen */
+.bar nav{font-size:18px;column-gap:32px}
+.kontakt{padding-top:150px}
+.kontakt h2{margin-bottom:50px}
 @media (min-width:761px){
- .services .cols{grid-template-columns:repeat(3,minmax(0,360px));gap:32px}
- .services h2,.restauration h2,.projekte h2,.about h2{font-size:34px}
- .cols .ph{height:240px}
- .cols h3{font-size:22px;margin:12px 0 22px}
- .services .cols p,.services .cols li{font-size:16px;line-height:1.5}
- .restauration .two{gap:36px;width:min(1120px,100%);margin:0 auto}
- .restauration ul{width:auto;flex:1;font-size:17px;line-height:1.5}
- .restauration .ph{width:48%;height:600px}
- .about .two{gap:36px;width:min(1120px,100%);margin:0 auto}
- .about p{width:auto;flex:1;font-size:17px;line-height:1.55}
- .about .ph{width:48%;height:600px}
- .contact{width:min(1050px,100%)}
- address{font-size:19px}
- .row{grid-template-columns:64px auto}
- .row svg{width:28px;height:28px}
- form{width:480px;font-size:17px;gap:16px 18px}
- input{height:46px;font-size:17px}
- textarea{height:140px;font-size:17px}
- button{width:140px;height:46px;font-size:17px}
- .map{width:min(1050px,100%);height:560px}
+ .services .cols{grid-template-columns:repeat(3,minmax(0,300px));gap:28px}
+ .services h2,.restauration h2,.projekte h2,.kontakt h2,.about h2{font-size:30px}
+ .cols .ph{height:200px}
+ .cols h3{font-size:19px;margin:10px 0 22px}
+ .services .cols p,.services .cols li{font-size:14px;line-height:1.5}
+ .restauration .two,.about .two{gap:30px;width:min(930px,100%);margin:0 auto}
+ .restauration ul,.about p{width:auto;flex:1;font-size:15px;line-height:1.5}
+ .restauration .ph,.about .ph{width:48%;height:500px}
+ .contact{width:min(900px,100%)}
+ address{font-size:16px}
+ .row svg{width:24px;height:24px}
+ form{width:400px;font-size:15px}
+ input{height:38px;font-size:15px}
+ textarea{height:110px;font-size:15px}
+ button{width:115px;height:38px;font-size:15px}
+ .map{width:min(900px,100%);height:480px}
 }
 @media (max-width:1000px) and (min-width:761px){
+ .bar nav{margin-left:24px;column-gap:20px;font-size:16px}
  .services .cols{gap:16px}
  .cols .ph{height:160px}
  .restauration .two,.about .two{gap:20px}
  form{width:52%}
 }
 @media (max-width:760px){
- .bar{padding-left:16px;padding-right:16px}
- .logo{align-self:flex-start}
- .bar nav{font-size:16px}
+ .bar nav{font-size:16px;column-gap:18px}
+ .kontakt{padding-top:90px}
 }
 </style>
 </head>
@@ -253,6 +249,7 @@ footer .bar{text-align:left}
 </section>
 
 <section class="kontakt" id="kontakt">
+  <h2>KONTAKT</h2>
   <div class="contact">
     <address>
       <div class="row"><span></span><span><b>Kult-Fahrzeuge AG</b><br>Lukas Weber</span></div>
