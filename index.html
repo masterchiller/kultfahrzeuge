@@ -225,6 +225,18 @@ body:has(.gross[open]){overflow:hidden}
  .sub{font-size:19px}
 }
 address a[href^="mailto:"]{text-decoration:underline;text-underline-offset:3px}
+/* Restauration: ohne Unterstreichung, mehr Abstand, Bild so hoch wie der Text */
+.restauration h2{text-decoration:none;margin-bottom:40px}
+.restauration li:last-child{margin-bottom:0}
+@media (min-width:761px){
+ .restauration .two{align-items:stretch}
+ .restauration .ph{height:auto}
+}
+/* Keine Linie unter Dienstleistungen */
+.services h2::after{border-top:0}
+/* Menü etwas weiter weg vom Logo */
+@media (min-width:761px){.bar nav{margin-left:clamp(32px,5vw,76px)}}
+@media (min-width:761px) and (max-width:1150px){.bar nav{column-gap:clamp(14px,2.6vw,30px);font-size:16px}}
 </style>
 </head>
 <body>
