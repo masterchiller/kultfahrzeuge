@@ -278,6 +278,12 @@ address a[href^="mailto:"]{text-decoration:underline;text-underline-offset:3px}
 .ph{background:#e9e9e9}
 .hero .ph{background:#333}
 .ph::after{content:none}
+/* Abstand Beschriftung zu Feld, feinere Abschnittstitel */
+form input,form textarea{margin-top:8px}
+.services h2,.restauration h2,.projekte h2,.about h2,.kontakt h2{font-weight:400}
+/* Sanftes Einblenden beim Scrollen */
+.einblenden{opacity:0;translate:0 28px;transition:opacity .8s ease,translate .8s ease}
+.einblenden.sichtbar{opacity:1;translate:0 0}
 </style>
 <link rel="preload" as="image" href="bilder/hero.jpg" fetchpriority="high">
 <link rel="preload" as="image" href="bilder/logo.png">
@@ -524,6 +530,18 @@ document.getElementById('form').addEventListener('submit', function (e) {
 <script>
 // Sobald die Seite steht, alle übrigen Bilder im Hintergrund laden
 addEventListener('load', () => document.querySelectorAll('img[loading="lazy"], iframe[loading="lazy"]').forEach(img => img.loading = 'eager'));
+</script>
+<script>
+(function () {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const teile = document.querySelectorAll('.services > h2, .cols article, .restauration > *, .projekte > *, .about > *, .kontakt > *, footer > *');
+  const waechter = new IntersectionObserver(eintraege => eintraege.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('sichtbar');
+    waechter.unobserve(e.target);
+  }), { rootMargin: '0px 0px -40px 0px' });
+  teile.forEach(t => { t.classList.add('einblenden'); waechter.observe(t); });
+})();
 </script>
 </body>
 </html>
