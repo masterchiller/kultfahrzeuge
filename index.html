@@ -237,6 +237,30 @@ address a[href^="mailto:"]{text-decoration:underline;text-underline-offset:3px}
 /* Menü etwas weiter weg vom Logo */
 @media (min-width:761px){.bar nav{margin-left:clamp(32px,5vw,76px)}}
 @media (min-width:761px) and (max-width:1150px){.bar nav{column-gap:clamp(14px,2.6vw,30px);font-size:16px}}
+.menu-knopf{display:none}
+/* Handy: Menü zum Aufklappen und grössere Schrift */
+@media (max-width:760px){
+ header.bar{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;text-align:left}
+ header .logo{align-self:center;width:130px}
+ .menu-knopf{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:48px;height:48px;background:#000;border:0;border-radius:4px;cursor:pointer;padding:0}
+ .menu-knopf span{display:block;width:26px;height:3px;background:#fff}
+ header.bar nav{display:none;flex:0 0 100%;flex-direction:column;align-items:flex-end;margin:12px 0 0;font-size:19px;row-gap:0}
+ header.bar nav.offen{display:flex}
+ header.bar nav a{width:100%;text-align:right;padding:13px 4px;border-top:1px solid #ddd}
+ footer .bar nav{font-size:18px;row-gap:14px}
+ .services .cols p,.services .cols li,.restauration ul,.about p{font-size:18px;line-height:1.6}
+ .services .cols h3{font-size:24px}
+ .services h2,.restauration h2,.projekte h2,.about h2,.kontakt h2{font-size:29px}
+ .sub{font-size:20px}
+ address{font-size:18px}
+ form{font-size:18px}
+ input,textarea{font-size:18px}
+ input{height:46px}
+ textarea{height:130px}
+ button[type="submit"]{font-size:18px;width:130px;height:46px}
+ .impressum,.copy{font-size:16px}
+}
+@media (max-width:760px){.hero-text{font-size:clamp(34px,10.4vw,56px)}}
 </style>
 </head>
 <body>
@@ -245,7 +269,8 @@ address a[href^="mailto:"]{text-decoration:underline;text-underline-offset:3px}
   <a class="logo" href="#home" aria-label="Kult-Fahrzeuge Weber Basadingen">
     <img src="bilder/logo.png" alt="Kult-Fahrzeuge Weber Basadingen" style="display:block;width:100%">
   </a>
-  <nav>
+  <button type="button" class="menu-knopf" aria-label="Menü" aria-expanded="false" aria-controls="hauptmenu"><span></span><span></span><span></span></button>
+  <nav id="hauptmenu">
     <a href="#home">HOME</a><a href="#dienstleistungen">DIENSTLEISTUNGEN</a><a href="#restauration">RESTAURATION</a><a href="#projekte">PROJEKTE</a><a href="#ueber-mich">ÜBER MICH</a><a href="#kontakt">KONTAKT</a>
   </nav>
 </header>
@@ -463,6 +488,18 @@ document.getElementById('form').addEventListener('submit', function (e) {
     if (e.key === 'ArrowLeft') zeigen(nummer - 1);
     if (e.key === 'ArrowRight') zeigen(nummer + 1);
   });
+})();
+</script>
+<script>
+(function () {
+  const knopf = document.querySelector('.menu-knopf'), menu = document.getElementById('hauptmenu');
+  function setzen(offen) {
+    menu.classList.toggle('offen', offen);
+    knopf.setAttribute('aria-expanded', offen);
+  }
+  knopf.addEventListener('click', () => setzen(!menu.classList.contains('offen')));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) setzen(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setzen(false); });
 })();
 </script>
 </body>
