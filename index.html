@@ -304,7 +304,6 @@ form .full{grid-column:1/-1}
 </style>
 <link rel="preload" as="image" href="bilder/hero.jpg" fetchpriority="high">
 <link rel="preload" as="image" href="bilder/logo.png">
-<script async defer src="https://api.formdall.de/api/v1/altcha/widget.js" type="module"></script>
 </head>
 <body>
 
@@ -433,8 +432,8 @@ form .full{grid-column:1/-1}
       <label>Vorname<input name="Vorname" autocomplete="given-name"></label>
       <label>Nachname<input name="Nachname" autocomplete="family-name"></label>
       <label class="full">Email *<input type="email" name="email" autocomplete="email" required></label>
-      <label class="full">Nachricht *<textarea name="Nachricht" required></textarea></label>
-      <altcha-widget class="full" challenge="https://api.formdall.de/api/v1/altcha/challenge" name="altcha"></altcha-widget>
+      <label class="full">Nachricht *<textarea name="message" required></textarea></label>
+      <input type="text" name="_url" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       <button type="submit">Senden</button>
       <p class="meldung" role="status"></p>
     </form>
