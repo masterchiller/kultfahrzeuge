@@ -299,9 +299,12 @@ footer .impressum{display:table;margin:8px auto 2px}
 }
 @media (min-width:761px){footer .bar nav{justify-content:center;margin:0 100px 0 0}}
 form button[type="submit"]{margin-top:16px}
+.meldung{grid-column:1/-1;text-align:right;min-height:1.4em}
+form .full{grid-column:1/-1}
 </style>
 <link rel="preload" as="image" href="bilder/hero.jpg" fetchpriority="high">
 <link rel="preload" as="image" href="bilder/logo.png">
+<script async defer src="https://api.formdall.de/api/v1/altcha/widget.js" type="module"></script>
 </head>
 <body>
 
@@ -426,12 +429,14 @@ form button[type="submit"]{margin-top:16px}
       <div class="row"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2c1.5 3 3 4.500 6 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2z"/></svg><a href="tel:+41796944160">079 694 41 60</a></div>
       <div class="row"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 5l10 8 10-8M2 19l7-8M22 19l-7-8"/></svg><a href="mailto:info@kult-fahrzeuge.ch">info@kult-fahrzeuge.ch</a></div>
     </address>
-    <form id="form">
+    <form id="form" action="https://api.formdall.de/api/v1/f/hYPnNvTCTOxrEqqNV704O7CLiHYM0JBHJ36TcOQl" method="POST">
       <label>Vorname<input name="Vorname" autocomplete="given-name"></label>
       <label>Nachname<input name="Nachname" autocomplete="family-name"></label>
-      <label class="full">Email *<input type="email" name="Email" autocomplete="email" required></label>
-      <label class="full">Nachricht<textarea name="Nachricht"></textarea></label>
+      <label class="full">Email *<input type="email" name="email" autocomplete="email" required></label>
+      <label class="full">Nachricht *<textarea name="Nachricht" required></textarea></label>
+      <altcha-widget class="full" challenge="https://api.formdall.de/api/v1/altcha/challenge" name="altcha"></altcha-widget>
       <button type="submit">Senden</button>
+      <p class="meldung" role="status"></p>
     </form>
   </div>
   <iframe class="map" title="Karte: Kult-Fahrzeuge AG" loading="lazy" src="https://www.google.com/maps?q=Eschenwis+5,+8254+Basadingen&z=13&output=embed"></iframe>
@@ -452,12 +457,23 @@ form button[type="submit"]{margin-top:16px}
 
 <script>
 document.getElementById('footlogo').innerHTML = document.querySelector('header .logo').innerHTML;
-// Öffnet das E-Mail-Programm des Besuchers. Für direkten Versand braucht es einen Formulardienst.
-document.getElementById('form').addEventListener('submit', function (e) {
+// Sendet die Nachricht direkt von der Seite (über formdall.de)
+document.getElementById('form').addEventListener('submit', async function (e) {
   e.preventDefault();
-  const d = new FormData(this);
-  const body = `${d.get('Nachricht')}\n\n${d.get('Vorname')} ${d.get('Nachname')}\n${d.get('Email')}`;
-  location.href = 'mailto:info@kult-fahrzeuge.ch?subject=' + encodeURIComponent('Anfrage über die Website') + '&body=' + encodeURIComponent(body);
+  const form = this, knopf = form.querySelector('button[type="submit"]'), meldung = form.querySelector('.meldung');
+  knopf.disabled = true;
+  meldung.textContent = 'Wird gesendet …';
+  try {
+    const antwort = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+    const daten = await antwort.json();
+    if (!antwort.ok || !daten.success) throw new Error(daten.message);
+    form.reset();
+    meldung.textContent = 'Vielen Dank! Ihre Nachricht wurde gesendet.';
+  } catch (fehler) {
+    meldung.textContent = 'Das Senden hat nicht geklappt. Bitte rufen Sie an: 079 694 41 60';
+  } finally {
+    knopf.disabled = false;
+  }
 });
 </script>
 <dialog class="gross" id="gross" aria-label="Bild in Grossansicht">
