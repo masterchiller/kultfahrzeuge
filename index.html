@@ -267,6 +267,11 @@ address a[href^="mailto:"]{text-decoration:underline;text-underline-offset:3px}
  .menu-knopf{position:absolute;right:16px;top:18px}
  .about p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 }
+/* Handy: Restaurationsbild vollständig zeigen */
+@media (max-width:760px){
+ .restauration .ph:has(img){height:auto;min-height:200px}
+ .restauration .ph:has(img) img{position:static;display:block;width:100%;height:auto}
+}
 </style>
 </head>
 <body>
