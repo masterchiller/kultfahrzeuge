@@ -523,7 +523,7 @@ document.getElementById('form').addEventListener('submit', function (e) {
 </script>
 <script>
 // Sobald die Seite steht, alle übrigen Bilder im Hintergrund laden
-addEventListener('load', () => document.querySelectorAll('img[loading="lazy"]').forEach(img => img.loading = 'eager'));
+addEventListener('load', () => document.querySelectorAll('img[loading="lazy"], iframe[loading="lazy"]').forEach(img => img.loading = 'eager'));
 </script>
 </body>
 </html>
