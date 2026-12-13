@@ -284,6 +284,20 @@ form input,form textarea{margin-top:8px}
 /* Sanftes Einblenden beim Scrollen */
 .einblenden{opacity:0;translate:0 28px;transition:opacity .8s ease,translate .8s ease}
 .einblenden.sichtbar{opacity:1;translate:0 0}
+/* Kleinerer Footer */
+footer{padding:8px 0 12px}
+footer .bar{min-height:0}
+footer .logo{width:100px}
+footer .bar nav{font-size:14px;column-gap:clamp(16px,3vw,44px)}
+footer .impressum{display:table;margin:8px auto 2px}
+@media (max-width:760px){
+ footer{padding:12px 0 16px}
+ footer .bar{padding:0 16px}
+ footer .logo{width:96px;align-self:center}
+ footer .bar nav{font-size:15px;row-gap:8px;margin-top:8px}
+ .impressum,.copy{font-size:14px}
+}
+@media (min-width:761px){footer .bar nav{justify-content:center;margin:0 100px 0 0}}
 </style>
 <link rel="preload" as="image" href="bilder/hero.jpg" fetchpriority="high">
 <link rel="preload" as="image" href="bilder/logo.png">
@@ -429,7 +443,7 @@ form input,form textarea{margin-top:8px}
       <a href="#home">HOME</a><a href="#dienstleistungen">DIENSTLEISTUNGEN</a><a href="#restauration">RESTAURATION</a><a href="#projekte">PROJEKTE</a><a href="#ueber-mich">ÜBER MICH</a><a href="#kontakt">KONTAKT</a>
     </nav>
   </div>
-  <a class="impressum" href="#">IMPRESSUM</a>
+  <a class="impressum" href="impressum.html">IMPRESSUM</a>
   <p class="copy">Kult-Fahrzeuge AG © 2026</p>
 </footer>
 
@@ -534,7 +548,7 @@ addEventListener('load', () => document.querySelectorAll('img[loading="lazy"], i
 <script>
 (function () {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const teile = document.querySelectorAll('.services > h2, .cols article, .restauration > *, .projekte > *, .about > *, .kontakt > *, footer > *');
+  const teile = document.querySelectorAll('.services > h2, .cols article, .restauration > *, .projekte > *, .about > *, .kontakt > *');
   const waechter = new IntersectionObserver(eintraege => eintraege.forEach(e => {
     if (!e.isIntersecting) return;
     e.target.classList.add('sichtbar');
