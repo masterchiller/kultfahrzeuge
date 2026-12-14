@@ -301,6 +301,22 @@ footer .impressum{display:table;margin:8px auto 2px}
 form button[type="submit"]{margin-top:16px}
 .meldung{grid-column:1/-1;text-align:right;min-height:1.4em}
 form .full{grid-column:1/-1}
+/* Grössere Schrift im Kontakt, Logo unten so gross wie oben */
+@media (min-width:761px){
+ address{font-size:20px}
+ form{width:440px;font-size:19px}
+ form input,form textarea{font-size:19px}
+ form input{height:46px}
+ form button[type="submit"]{font-size:19px;width:135px;height:46px}
+ footer .logo{width:clamp(130px,13vw,185px)}
+ footer .bar nav{margin-right:clamp(0px,7vw,185px)}
+}
+@media (min-width:761px) and (max-width:1000px){form{width:52%}}
+@media (max-width:760px){
+ address,form{font-size:20px}
+ form input,form textarea,form button[type="submit"]{font-size:20px}
+ footer .logo{width:130px}
+}
 </style>
 <link rel="preload" as="image" href="bilder/hero.jpg" fetchpriority="high">
 <link rel="preload" as="image" href="bilder/logo.png">
